@@ -958,13 +958,24 @@ a { color: inherit; text-decoration: none; }
 }
 #stb_subscribe .stb_form_title,
 #stb_subscribe .stb_form_description { display: none; }
-#stb_subscribe .stb_form_set { order: 1; flex: 1 1 200px; margin: 0; }
+#stb_subscribe .stb_form_set { order: 1; flex: 1 1 200px; margin: 0; position: relative; }
+/* 오류 문구는 스티비가 입력칸 아래에 남겨둔 여백(padding-bottom 25px) 안에 띄워서,
+   문구가 나타나도 이름칸·구독하기 버튼 줄이 틀어지지 않게 */
+#stb_subscribe .stb_form_set .stb_form_msg_error {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3px;
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.3;
+}
 #stb_subscribe .stb_form_set:first-of-type { flex: 2 1 220px; }
 #stb_subscribe .stb_form_set_label {
   margin-bottom: 4px;
   font-size: 13px;
 }
-#stb_subscribe .stb_form_set_submit { order: 2; flex: 0 0 auto; margin: 0; }
+#stb_subscribe .stb_form_set_submit { order: 2; flex: 0 0 auto; margin: 0 0 25px; padding: 0; } /* 25px = 입력칸 아래 오류문구 자리, 버튼을 입력칸 높이에 맞춤 */
 #stb_subscribe .stb_form_submit_button { white-space: nowrap; padding: 10px 22px !important; }
 #stb_subscribe .stb_form_policy { order: 3; flex: 1 0 100%; margin-top: 0; font-size: 12.5px !important; }
 #stb_subscribe .stb_form_result { order: 4; flex: 1 0 100%; }
@@ -1219,6 +1230,10 @@ a { color: inherit; text-decoration: none; }
   .newsletter__inner { flex-direction: column; align-items: stretch; gap: 28px; }
   .newsletter__text, .newsletter__form { flex: none; }
   #stb_subscribe_form { align-items: stretch; }
+  /* 모바일: 이메일·이름·구독하기 버튼을 각각 한 줄씩 꽉 차게 */
+  #stb_subscribe .stb_form_set,
+  #stb_subscribe .stb_form_set:first-of-type { flex: 1 0 100%; }
+  #stb_subscribe .stb_form_set_submit { flex: 1 0 100%; margin: 0; }
   #stb_subscribe .stb_form_set_submit .stb_form_submit_button { width: 100%; }
 
   .footer__row { flex-direction: column; gap: 28px; }
