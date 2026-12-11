@@ -367,11 +367,13 @@ a { color: inherit; text-decoration: none; }
 .partners-strip__logos {
   margin: 56px auto 0;
   max-width: 900px;
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 4px 28px;
 }
 .partner-logo {
+  flex: 0 0 calc((100% - 112px) / 5);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1208,8 +1210,8 @@ a { color: inherit; text-decoration: none; }
   .process__photos { max-width: 100%; }
   .sub-title { margin-top: 64px; }
   .partner-cta { padding: 36px 28px; }
-  .partners-strip__logos { grid-template-columns: repeat(2, 1fr); gap: 0 16px; }
-  .partner-logo { height: 46px; padding: 6px; }
+  .partners-strip__logos { gap: 0 16px; }
+  .partner-logo { flex-basis: calc((100% - 16px) / 2); height: 46px; padding: 6px; }
   .partner-logo img { max-height: 22px; }
   .partner-logo--sm img { max-height: 16px; }
   .partner-logo--lg img { max-height: 27px; }
