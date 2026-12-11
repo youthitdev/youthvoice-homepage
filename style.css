@@ -369,7 +369,7 @@ a { color: inherit; text-decoration: none; }
   max-width: 900px;
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 4px 28px;
 }
 .partner-logo {
