@@ -157,7 +157,7 @@ async function loadReports() {
     }
   }
   try {
-    const res = await fetch("reports.json");
+    const res = await fetch("/reports.json");
     renderReports(await res.json());
   } catch (err) {
     console.error("사업보고 목록을 불러오지 못했어요:", err);
